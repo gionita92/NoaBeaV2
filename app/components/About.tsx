@@ -1,3 +1,5 @@
+'use client'
+
 import { motion, useReducedMotion } from 'framer-motion'
 import { Leaf, Heart, Sparkle, Users } from '@phosphor-icons/react'
 import { Card } from '~/components/ui/card'

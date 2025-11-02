@@ -1,6 +1,8 @@
+'use client'
+
 import { useState, useEffect } from 'react'
 import { Button } from '~/components/ui/button'
-import { ShoppingCart } from '@phosphor-icons/react'
+import { ShoppingCartIcon } from '@phosphor-icons/react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { toast } from 'sonner'
 
@@ -23,11 +25,11 @@ export function FloatingPreorderButton() {
   }, [])
 
   const handlePreorder = () => {
-    // For now, just show a success message
-    // In a full implementation, this would call Shopify cart mutations
-    toast.success('Added to cart', {
-      description: 'NoaBea Body Crème - $48.00'
-    })
+    // Scroll to purchase section
+    const purchaseSection = document.getElementById('purchase')
+    if (purchaseSection) {
+      purchaseSection.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   return (
@@ -62,7 +64,7 @@ export function FloatingPreorderButton() {
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 className="inline-block"
               >
-                <ShoppingCart className="w-4 h-4 md:w-5 md:h-5 mr-2 relative z-10 inline" weight="bold" aria-hidden="true" />
+                <ShoppingCartIcon className="w-4 h-4 md:w-5 md:h-5 mr-2 relative z-10 inline" weight="bold" aria-hidden="true" />
               </motion.div>
               <span className="relative z-10">Pre-Order Now</span>
             </Button>

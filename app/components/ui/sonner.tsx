@@ -1,5 +1,7 @@
-import { CSSProperties } from "react"
-import { Toaster as Sonner, ToasterProps } from "sonner"
+'use client'
+
+import type { CSSProperties } from "react"
+import { Toaster as Sonner, type ToasterProps } from "sonner"
 
 const Toaster = ({ ...props }: ToasterProps) => {
   // Removed next-themes dependency for Remix compatibility

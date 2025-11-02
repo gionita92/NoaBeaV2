@@ -1,3 +1,5 @@
+'use client'
+
 // eslint-disable-next-line eslint-comments/disable-enable-pair
 /* eslint-disable react/no-array-index-key */
 import { Card } from '~/components/ui/card'

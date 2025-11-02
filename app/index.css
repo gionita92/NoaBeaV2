@@ -65,10 +65,10 @@
 body {
   font-family: var(--font-sans);
   letter-spacing: 0.01em;
-  background: linear-gradient(135deg, 
-    oklch(0.98 0.008 140) 0%, 
-    oklch(0.97 0.01 145) 50%, 
-    oklch(0.98 0.008 140) 100%);
+  background: linear-gradient(135deg,
+      oklch(0.98 0.008 140) 0%,
+      oklch(0.97 0.01 145) 50%,
+      oklch(0.98 0.008 140) 100%);
   background-attachment: fixed;
 }
 
@@ -103,7 +103,7 @@ html {
   html {
     scroll-behavior: auto;
   }
-  
+
   *,
   *::before,
   *::after {
@@ -120,14 +120,17 @@ html {
 }
 
 @keyframes cta-glow {
-  0%, 100% {
-    box-shadow: 
+
+  0%,
+  100% {
+    box-shadow:
       0 0 20px rgba(139, 158, 139, 0.3),
       0 0 40px rgba(139, 158, 139, 0.15),
       0 10px 40px rgba(0, 0, 0, 0.15);
   }
+
   50% {
-    box-shadow: 
+    box-shadow:
       0 0 35px rgba(139, 158, 139, 0.5),
       0 0 70px rgba(139, 158, 139, 0.3),
       0 10px 50px rgba(0, 0, 0, 0.2);
@@ -142,19 +145,23 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .cta-glow {
     animation: none;
-    box-shadow: 
+    box-shadow:
       0 0 20px rgba(139, 158, 139, 0.3),
       0 10px 40px rgba(0, 0, 0, 0.15);
   }
 }
 
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   33% {
     transform: translateY(-15px) rotate(1deg);
   }
+
   66% {
     transform: translateY(-8px) rotate(-1deg);
   }
@@ -172,10 +179,13 @@ html {
 }
 
 @keyframes gentle-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.6;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.8;
     transform: scale(1.05);
@@ -199,6 +209,7 @@ html {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -219,19 +230,17 @@ html {
 }
 
 .glass-effect {
-  backdrop-filter: blur(24px) saturate(180%);
+  --webkit-backdrop-filter: blur(24px) saturate(180%);
   background-color: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .frosted-glass {
-  backdrop-filter: blur(16px) saturate(200%);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(255, 255, 255, 0.75) 100%
-  );
-  box-shadow: 
+  --webkit-backdrop-filter: blur(16px) saturate(200%);
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.75) 100%);
+  box-shadow:
     0 8px 32px 0 rgba(139, 158, 139, 0.15),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
 }
@@ -241,20 +250,23 @@ html {
 }
 
 .glow-effect {
-  box-shadow: 
+  box-shadow:
     0 0 30px rgba(139, 158, 139, 0.25),
     0 0 60px rgba(139, 158, 139, 0.15),
     0 10px 40px rgba(0, 0, 0, 0.08);
 }
 
 @keyframes subtle-glow {
-  0%, 100% {
-    box-shadow: 
+
+  0%,
+  100% {
+    box-shadow:
       0 0 20px rgba(139, 158, 139, 0.2),
       0 10px 40px rgba(0, 0, 0, 0.08);
   }
+
   50% {
-    box-shadow: 
+    box-shadow:
       0 0 40px rgba(139, 158, 139, 0.35),
       0 0 60px rgba(139, 158, 139, 0.2),
       0 10px 40px rgba(0, 0, 0, 0.08);
@@ -273,16 +285,17 @@ html {
 }
 
 @media (hover: none) and (pointer: coarse) {
+
   .hover\:scale-105:hover,
   .hover\:scale-110:hover,
   .hover\:scale-125:hover {
     transform: scale(1.02);
   }
-  
+
   .group:hover .group-hover\:scale-125 {
     transform: scale(1.1);
   }
-  
+
   .group:hover .group-hover\:rotate-6,
   .group:hover .group-hover\:rotate-12 {
     transform: rotate(0deg);
@@ -293,6 +306,7 @@ html {
   0% {
     transform: translateX(-100%);
   }
+
   100% {
     transform: translateX(100%);
   }
@@ -307,12 +321,10 @@ html {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.3) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 100%);
   transform: translateX(-100%);
   animation: shimmer 2s ease-in-out infinite;
 }
@@ -328,6 +340,7 @@ html {
     opacity: 0;
     transform: scale(0.9);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -348,9 +361,12 @@ html {
 }
 
 @keyframes bounce-subtle {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-8px);
   }
@@ -372,6 +388,7 @@ html {
     opacity: 0;
     transform: translateX(-30px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -396,6 +413,7 @@ html {
     opacity: 0;
     transform: translateX(30px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -419,6 +437,7 @@ html {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -436,26 +455,27 @@ html {
 }
 
 @keyframes text-shimmer {
-  0%, 100% {
+
+  0%,
+  100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
 }
 
 .text-shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--foreground) 0%,
-    var(--primary) 25%,
-    var(--accent) 50%,
-    var(--primary) 75%,
-    var(--foreground) 100%
-  );
+  background: linear-gradient(90deg,
+      var(--foreground) 0%,
+      var(--primary) 25%,
+      var(--accent) 50%,
+      var(--primary) 75%,
+      var(--foreground) 100%);
   background-size: 200% auto;
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: text-shimmer 8s ease-in-out infinite;
   will-change: background-position;
@@ -470,9 +490,12 @@ html {
 }
 
 @keyframes gradient-shift {
-  0%, 100% {
+
+  0%,
+  100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }

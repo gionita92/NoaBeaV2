@@ -1,3 +1,5 @@
+'use client'
+
 import {useRef, useEffect} from 'react';
 import {Form, type FormProps} from 'react-router';
 

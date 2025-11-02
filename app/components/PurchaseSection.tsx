@@ -1,3 +1,5 @@
+'use client'
+
 // eslint-disable-next-line eslint-comments/disable-enable-pair
 /* eslint-disable react/no-array-index-key */
 import { useState } from 'react'
@@ -7,45 +9,14 @@ import { Separator } from '~/components/ui/separator'
 import { MinusIcon, PlusIcon, ShoppingCartIcon, HeartIcon, TruckIcon, ShieldIcon } from '@phosphor-icons/react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { toast } from 'sonner'
+import { CartForm } from '@shopify/hydrogen'
+import type { FetcherWithComponents } from 'react-router'
+import type { ProductFragmentFragment } from 'storefrontapi.generated'
 
 const PRICE = 48
 
-interface Product {
-  id: string
-  title: string
-  description: string
-  descriptionHtml: string
-  priceRange: {
-    minVariantPrice: {
-      amount: string
-      currencyCode: string
-    }
-  }
-  variants: {
-    nodes: Array<{
-      id: string
-      title: string
-      availableForSale: boolean
-      price: {
-        amount: string
-        currencyCode: string
-      }
-    }>
-  }
-  featuredImage?: {
-    url: string
-    altText?: string
-  }
-  images: {
-    nodes: Array<{
-      url: string
-      altText?: string
-    }>
-  }
-}
-
 interface PurchaseSectionProps {
-  product: Product | null
+  product: ProductFragmentFragment | null
 }
 
 export function PurchaseSection({ product }: PurchaseSectionProps) {
@@ -63,8 +34,6 @@ export function PurchaseSection({ product }: PurchaseSectionProps) {
   }
 
   const handleAddToCart = () => {
-    // For now, just show a success message
-    // In a full implementation, this would call Shopify cart mutations
     toast.success(`Added ${quantity} ${quantity === 1 ? 'item' : 'items'} to cart`, {
       description: `Total: $${totalPrice.toFixed(2)}`
     })
@@ -90,7 +59,7 @@ export function PurchaseSection({ product }: PurchaseSectionProps) {
 
   // Use product images if available, otherwise use placeholders
   const mainImage = product?.featuredImage?.url || '/images/product-main.svg'
-  const detailImages = product?.images.nodes.slice(1, 4).map(img => img.url) || [
+  const detailImages = product?.images.nodes.slice(1, 4).map((img: { url: string }) => img.url) || [
     '/images/product-detail-1.svg',
     '/images/product-detail-2.svg',
     '/images/product-detail-3.svg'
@@ -130,7 +99,7 @@ export function PurchaseSection({ product }: PurchaseSectionProps) {
                 </div>
 
                 <div className="grid grid-cols-3 gap-4 md:gap-6 mt-6 md:mt-10">
-                  {detailImages.map((img, i) => (
+                  {detailImages.map((img: string, i: number) => (
                     <motion.div
                       key={i}
                       initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
@@ -246,30 +215,78 @@ export function PurchaseSection({ product }: PurchaseSectionProps) {
                   </div>
                 </div>
 
-                <motion.div whileHover={prefersReducedMotion ? {} : { scale: 1.05 }} whileTap={{ scale: 0.98 }}>
-                  <Button
-                    size="lg"
-                    onClick={handleAddToCart}
-                    className="w-full h-16 md:h-20 text-base md:text-lg font-bold tracking-widest bg-primary hover:bg-accent text-primary-foreground transition-all duration-700 rounded-2xl cta-glow mb-8 md:mb-12 relative overflow-hidden group"
-                    aria-label={`Add ${quantity} ${quantity === 1 ? 'item' : 'items'} to cart for $${totalPrice.toFixed(2)}`}
+                {product && product.variants.nodes.length > 0 && (
+                  <CartForm
+                    route="/cart"
+                    action={CartForm.ACTIONS.LinesAdd}
+                    inputs={{
+                      lines: [{
+                        merchandiseId: product.variants.nodes[0].id,
+                        quantity,
+                      }]
+                    }}
                   >
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                      initial={{ x: '-100%' }}
-                      whileHover={prefersReducedMotion ? {} : { x: '100%' }}
-                      transition={{ duration: 0.6, ease: 'easeInOut' }}
-                      aria-hidden="true"
-                    />
-                    <motion.div
-                      animate={prefersReducedMotion ? {} : { rotate: [0, -6, 0] }}
-                      transition={{ duration: 0.3 }}
-                      className="inline-block"
+                    {(fetcher: FetcherWithComponents<any>) => (
+                      <>
+                        <motion.div whileHover={prefersReducedMotion ? {} : { scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+                          <Button
+                            type="submit"
+                            size="lg"
+                            disabled={fetcher.state !== 'idle' || !product.variants.nodes[0].availableForSale}
+                            onClick={handleAddToCart}
+                            className="w-full h-16 md:h-20 text-base md:text-lg font-bold tracking-widest bg-primary hover:bg-accent text-primary-foreground transition-all duration-700 rounded-2xl cta-glow mb-8 md:mb-12 relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"
+                            aria-label={`Add ${quantity} ${quantity === 1 ? 'item' : 'items'} to cart for $${totalPrice.toFixed(2)}`}
+                          >
+                            <motion.div
+                              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                              initial={{ x: '-100%' }}
+                              whileHover={prefersReducedMotion ? {} : { x: '100%' }}
+                              transition={{ duration: 0.6, ease: 'easeInOut' }}
+                              aria-hidden="true"
+                            />
+                            <motion.div
+                              animate={prefersReducedMotion ? {} : { rotate: [0, -6, 0] }}
+                              transition={{ duration: 0.3 }}
+                              className="inline-block"
+                            >
+                              <ShoppingCartIcon className="w-6 h-6 md:w-7 md:h-7 mr-3 md:mr-4 relative z-10 inline" weight="bold" aria-hidden="true" />
+                            </motion.div>
+                            <span className="relative z-10">
+                              {fetcher.state !== 'idle' ? 'Adding...' : !product.variants.nodes[0].availableForSale ? 'Out of Stock' : 'Add to Cart'}
+                            </span>
+                          </Button>
+                        </motion.div>
+                      </>
+                    )}
+                  </CartForm>
+                )}
+
+                {(!product || product.variants.nodes.length === 0) && (
+                  <motion.div whileHover={prefersReducedMotion ? {} : { scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+                    <Button
+                      size="lg"
+                      onClick={handleAddToCart}
+                      className="w-full h-16 md:h-20 text-base md:text-lg font-bold tracking-widest bg-primary hover:bg-accent text-primary-foreground transition-all duration-700 rounded-2xl cta-glow mb-8 md:mb-12 relative overflow-hidden group"
+                      aria-label={`Add ${quantity} ${quantity === 1 ? 'item' : 'items'} to cart for $${totalPrice.toFixed(2)}`}
                     >
-                      <ShoppingCartIcon className="w-6 h-6 md:w-7 md:h-7 mr-3 md:mr-4 relative z-10 inline" weight="bold" aria-hidden="true" />
-                    </motion.div>
-                    <span className="relative z-10">Add to Cart</span>
-                  </Button>
-                </motion.div>
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                        initial={{ x: '-100%' }}
+                        whileHover={prefersReducedMotion ? {} : { x: '100%' }}
+                        transition={{ duration: 0.6, ease: 'easeInOut' }}
+                        aria-hidden="true"
+                      />
+                      <motion.div
+                        animate={prefersReducedMotion ? {} : { rotate: [0, -6, 0] }}
+                        transition={{ duration: 0.3 }}
+                        className="inline-block"
+                      >
+                        <ShoppingCartIcon className="w-6 h-6 md:w-7 md:h-7 mr-3 md:mr-4 relative z-10 inline" weight="bold" aria-hidden="true" />
+                      </motion.div>
+                      <span className="relative z-10">Add to Cart</span>
+                    </Button>
+                  </motion.div>
+                )}
 
                 <div className="grid grid-cols-2 gap-4 md:gap-8">
                   <div className="flex items-center gap-3 md:gap-4 text-sm md:text-base text-muted-foreground font-medium">

@@ -1,3 +1,5 @@
+'use client'
+
 import { Separator } from '~/components/ui/separator'
 import { InstagramLogo, EnvelopeSimple } from '@phosphor-icons/react'
 import { motion, useReducedMotion } from 'framer-motion'

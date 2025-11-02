@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { Card } from '~/components/ui/card'
 import { Button } from '~/components/ui/button'
@@ -5,11 +7,14 @@ import { Input } from '~/components/ui/input'
 import { EnvelopeSimpleIcon, SparkleIcon } from '@phosphor-icons/react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { toast } from 'sonner'
+import { useFetcher } from 'react-router'
 
 export function Newsletter() {
   const [email, setEmail] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const fetcher = useFetcher()
   const prefersReducedMotion = useReducedMotion()
+
+  const isSubmitting = fetcher.state === 'submitting'
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -19,16 +24,15 @@ export function Newsletter() {
       return
     }
 
-    setIsSubmitting(true)
+    // Submit to newsletter endpoint
+    fetcher.submit({ email }, { method: 'post', action: '/api/newsletter' })
 
-    // Simulate submission - in production this would call a Shopify/API endpoint
-    setTimeout(() => {
-      toast.success('Welcome to our community!', {
-        description: 'Check your inbox for exclusive skincare tips'
-      })
-      setEmail('')
-      setIsSubmitting(false)
-    }, 800)
+    // Show success toast immediately for better UX
+    toast.success('Welcome to our community!', {
+      description: 'Check your inbox for exclusive skincare tips'
+    })
+
+    setEmail('')
   }
 
   return (
